@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   convertToGrid,
   Grid,
+  generatePuzzle,
   MEDIUM_PUZZLE_1,
   MEDIUM_SOLUTION_1,
   multisolve,
@@ -32,14 +33,14 @@ describe('SudokuKit', () => {
   });
 
   test('generatePuzzle() - Default', () => {
-    const puzzle: SudokuString = SudokuKit.generatePuzzle();
+    const puzzle: SudokuString = generatePuzzle();
 
     expect(puzzle.length).toBe(81);
     expect(puzzle.split('').filter((character: string) => character === '.').length).toBeGreaterThan(0);
   });
 
   test('generatePuzzle() - Unique Puzzle', () => {
-    const puzzle: SudokuString = SudokuKit.generatePuzzle({ holes: 81, bound: 0 });
+    const puzzle: SudokuString = generatePuzzle({ holes: 81, bound: 0 });
     const grid: Grid = convertToGrid(puzzle);
     const results: SudokuString[] = multisolve(grid);
 
@@ -52,7 +53,7 @@ describe('SudokuKit', () => {
     let totalTime: number = 0;
     for (let i: number = 0; i < numberOfIterations; i++) {
       const start: number = performance.now();
-      SudokuKit.generatePuzzle();
+      generatePuzzle();
       const end: number = performance.now();
       totalTime += end - start;
     }

@@ -1,5 +1,6 @@
 export * from './can-dig';
 export * from './dig-holes';
+export * from './generate-puzzle';
 export * from './get-candidates';
 export * from './get-indices';
 export * from './has-valid-bound';

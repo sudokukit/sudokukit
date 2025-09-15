@@ -1,6 +1,5 @@
 import { convertFromGrid, convertToGrid } from '../converters';
-import { digHoles, newGrid, solve, solveEmpty } from '../functions';
-import { PuzzleOptions } from '../interfaces';
+import { newGrid, solve, solveEmpty } from '../functions';
 import { Grid, SudokuString } from '../types';
 
 export const SudokuKit = {
@@ -17,16 +16,5 @@ export const SudokuKit = {
     solve(grid);
 
     return convertFromGrid(grid);
-  },
-
-  generatePuzzle(options: PuzzleOptions = {}): SudokuString {
-    const grid: Grid = newGrid();
-    solveEmpty(grid);
-    const solution: string = convertFromGrid(grid);
-
-    const holes: number = options.holes ?? 30;
-    const bound: number = options.bound ?? 3;
-
-    return digHoles(solution, holes, bound);
   },
 };

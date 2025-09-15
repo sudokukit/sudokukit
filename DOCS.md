@@ -70,9 +70,9 @@ const grid: Grid = convertFromGrid(sudoku);
 
 ## Utility Functions
 
-> Not Yet Implemented
+> These features are not yet implemented.
 
-## Has Multiple Solutions
+### Has Multiple Solutions
 Sometimes you just want to know if a puzzle has multiple solutions or not.
 
 ```typescript
