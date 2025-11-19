@@ -1,17 +1,28 @@
+import { Difficulty } from '../constants';
 import { convertFromGrid } from '../converters';
 import { PuzzleOptions } from '../interfaces';
-import { Grid, SudokuString } from '../types';
+import { DifficultyType, Grid, SudokuString } from '../types';
 import { digHoles } from './dig-holes';
 import { newGrid } from './new-grid';
 import { solveEmpty } from './solve-empty';
 
-export function generatePuzzle(options: PuzzleOptions = {}): SudokuString {
+export function generatePuzzle(): SudokuString;
+export function generatePuzzle(difficulty: DifficultyType): SudokuString;
+export function generatePuzzle(options: PuzzleOptions): SudokuString;
+export function generatePuzzle(configuration: DifficultyType | PuzzleOptions = Difficulty.Medium): SudokuString {
   const grid: Grid = newGrid();
   solveEmpty(grid);
   const solution: string = convertFromGrid(grid);
 
-  const holes: number = options.holes ?? 30;
-  const bound: number = options.bound ?? 3;
+  let holes: number, minBound: number;
 
-  return digHoles(solution, holes, bound);
+  if (typeof configuration === 'string') {
+    holes = 30;
+    minBound = 3;
+  } else {
+    holes = configuration?.holes ?? 30;
+    minBound = configuration?.minBound ?? 3;
+  }
+
+  return digHoles(solution, holes, minBound);
 }

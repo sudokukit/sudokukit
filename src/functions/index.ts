@@ -8,6 +8,7 @@ export * from './has-valid-bounds';
 export * from './multisolve';
 export * from './new-grid';
 export * from './number.sort';
+export * from './number-of-holes';
 export * from './print-grid';
 export * from './print-sudoku';
 export * from './random-index';

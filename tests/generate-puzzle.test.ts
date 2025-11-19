@@ -1,12 +1,20 @@
 import { describe, expect, test } from 'vitest';
-import { generatePuzzle, SudokuString } from '../src';
+import { generatePuzzle, numberOfHoles, SudokuString } from '../src';
 
 describe('generatePuzzle()', () => {
-  test('default', () => {
+  test('default - no parameters', () => {
     const puzzle: SudokuString = generatePuzzle();
 
-    expect(puzzle.includes('.')).toBe(true); // Has dots
-    expect(puzzle.split('').filter((c) => c === '.').length).toBe(30); // Has 30 holes
+    expect(puzzle.includes('.')).toBe(true);
+    expect(numberOfHoles(puzzle)).toBe(30);
+    expect(puzzle.length).toBe(81);
+  });
+
+  test('string based difficulty', () => {
+    const puzzle: SudokuString = generatePuzzle('easy');
+
+    expect(puzzle.includes('.')).toBe(true);
+    expect(numberOfHoles(puzzle)).toBe(30);
     expect(puzzle.length).toBe(81);
   });
 });
